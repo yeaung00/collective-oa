@@ -17,7 +17,8 @@ import os
 import pytest
 
 from classify import classify
-from reconcile import load_test_case, parse_transactions, parse_balances, reconcile
+from parse import load_test_case, parse_balances, parse_transactions
+from reconcile import reconcile
 
 TEST_CASES_DIR = os.path.join(os.path.dirname(__file__), "test-cases")
 

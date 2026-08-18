@@ -5,6 +5,10 @@ statement** (date, balance), determine for each statement day whether the
 running total of all transactions up to and including that day matches the
 reported balance.
 
+## Architecture
+
+![Balance reconciliation architecture](docs/architecture.png)
+
 ## Assumptions
 
 - Account balance starts at 0
@@ -12,7 +16,9 @@ reported balance.
 ## Layout
 
 ```
-reconcile.py         # CSV parsing + reconcile() (does each day match?)
+models.py            # shared Transaction, Balance, and Result types
+parse.py             # CSV parsing into sorted, Decimal-backed records
+reconcile.py         # core reconciliation check (does each day match?)
 classify.py          # discrepancy classification (why doesn't it match?)
 run.py               # CLI runner
 test_reconcile.py    # data-driven pytest suite
@@ -30,10 +36,10 @@ reconcile(transactions, balances) -> list[{"date": str, "reconciles": bool}]
 - `balances`: `list[{"date": str, "balance": Decimal}]` (sorted by date)
 - returns one result per balance row, order-preserving.
 
-Parsing is already implemented (`parse_transactions`, `parse_balances`,
-`load_test_case`). Amounts are parsed as `Decimal` so cent arithmetic is exact
-— see `test8-floating-point`. Implement the body of `reconcile()` in
-`reconcile.py`.
+`parse.py` owns file I/O (`parse_transactions`, `parse_balances`,
+`load_test_case`) while `reconcile.py` stays independent of CSV and operates
+only on parsed domain records. Amounts are parsed as `Decimal` so cent
+arithmetic is exact — see `test8-floating-point`.
 
 ## Discrepancy classification
 

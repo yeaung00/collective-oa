@@ -14,7 +14,8 @@ import argparse
 import sys
 
 from classify import classify
-from reconcile import load_test_case, parse_transactions, parse_balances, reconcile
+from parse import load_test_case, parse_balances, parse_transactions
+from reconcile import reconcile
 
 
 def main(argv=None) -> int:
