@@ -7,9 +7,6 @@ reported balance.
 
 This module owns:
   - CSV parsing (`parse_transactions`, `parse_balances`, `load_test_case`)
-
-The core reconciliation logic in `reconcile()` is intentionally left as a
-stub to be implemented separately.
 """
 
 from __future__ import annotations
@@ -83,10 +80,6 @@ def load_test_case(directory: str) -> tuple[List[Transaction], List[Balance]]:
     balances = parse_balances(os.path.join(directory, "balances.csv"))
     return transactions, balances
 
-
-# --------------------------------------------------------------------------- #
-# Core logic (TO BE IMPLEMENTED)
-# --------------------------------------------------------------------------- #
 
 def reconcile(
     transactions: List[Transaction],
