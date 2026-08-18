@@ -1,0 +1,14 @@
+[
+  {
+    "date": "2026-01-01",
+    "reconciles": true
+  },
+  {
+    "date": "2026-01-02",
+    "reconciles": true
+  },
+  {
+    "date": "2026-01-03",
+    "reconciles": false
+  }
+]

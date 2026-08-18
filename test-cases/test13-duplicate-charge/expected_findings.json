@@ -1,0 +1,3 @@
+[
+  {"type": "unrecorded_transaction", "amount": "-50.00", "date": "2026-01-03", "cleared_date": null, "candidate": {"date": "2026-01-02", "amount": "-50.00"}, "suggested_amount": null}
+]
